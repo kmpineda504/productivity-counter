@@ -1,7 +1,7 @@
-/* ---------------- CONFIG ---------------- */
+/* config */
 const DAILY_TARGET = 435;
 
-/* ---------------- DOM ---------------- */
+/* DOM */
 const DOM = {
   // Productivity
   progressFill: document.getElementById("progressFill"),
@@ -29,14 +29,14 @@ const DOM = {
   lastSaved: document.getElementById("lastSaved")
 };
 
-/* ---------------- APP STATE ---------------- */
+/* app state */
 const AppState = {
   currentDepartment: loadDepartment(),
   darkMode: localStorage.getItem("darkMode") === "true",
   departments: departments
 };
 
-/* ---------------- STORAGE ---------------- */
+/* storage */
 function loadDepartment() {
   return localStorage.getItem("department") || "cargo";
 }
@@ -78,7 +78,7 @@ Object.keys(AppState.departments).forEach((dep) => {
   }
 });
 
-/* ---------------- PRODUCTIVITY ---------------- */
+/* Productivity */
 function updateProductivityProgress() {
   let producedMinutes = 0;
 
@@ -105,7 +105,7 @@ function updateProductivityProgress() {
   DOM.minutesProduced.innerText = `${producedMinutes.toFixed(1)} / ${DAILY_TARGET} productive minutes`;
 }
 
-/* ---------------- RENDERING ---------------- */
+/* Rendering */
 function renderCards() {
   const container = DOM.cardsContainer;
   container.innerHTML = "";
@@ -180,7 +180,7 @@ function renderApp() {
   updateProductivityProgress();
 }
 
-/* ---------------- COUNTERS ---------------- */
+/* Counters */
 function increment(type) {
   const counter = AppState.departments[AppState.currentDepartment].find((c) => c.id === type);
   counter.value++;
@@ -210,7 +210,7 @@ function resetCounters() {
   renderApp();
 }
 
-/* ---------------- DEPARTMENTS ---------------- */
+/* Departments */
 function switchDepartment(dep) {
   AppState.currentDepartment = dep;
 
@@ -219,7 +219,7 @@ function switchDepartment(dep) {
   toggleMenu();
 }
 
-/* ---------------- MENU ---------------- */
+/* menu */
 function toggleMenu() {
   DOM.sidebar.classList.toggle("active");
   DOM.menuButton.classList.toggle("hidden");
@@ -242,7 +242,7 @@ document.addEventListener("click", (event) => {
   }
 });
 
-/* ---------------- EVENTS ---------------- */
+/* Events */
 DOM.cardsContainer.addEventListener("click", (event) => {
   const button = event.target.closest("button");
   if (!button) return;
@@ -270,7 +270,7 @@ document.addEventListener("keydown", (event) => {
   }
 });
 
-/* ---------------- IMPORT / EXPORT ---------------- */
+/* imports/exports */
 function exportData() {
   const data = {
     department: AppState.currentDepartment,
@@ -302,23 +302,13 @@ function importData() {
   }
 }
 
-/* ---------------- TEMPLATES ---------------- */
+/* Templates */
 function copyTemplate(text) {
   navigator.clipboard.writeText(text);
 
   const message = document.createElement("div");
+  message.className = "toast-message";
   message.innerText = "Copied ✓";
-
-  Object.assign(message.style, {
-    position: "fixed",
-    bottom: "20px",
-    right: "20px",
-    background: "#107c10",
-    color: "#fff",
-    padding: "12px 16px",
-    borderRadius: "8px",
-    zIndex: "9999"
-  });
 
   document.body.appendChild(message);
 
@@ -326,6 +316,7 @@ function copyTemplate(text) {
     message.remove();
   }, 1500);
 }
+
 
 document.addEventListener("DOMContentLoaded", () => {
   if (DOM.templatesToggle) {
@@ -350,7 +341,7 @@ document.addEventListener("DOMContentLoaded", () => {
   }
 });
 
-/* ---------------- DATE ---------------- */
+/* Date */
 function displayCurrentDate() {
   const today = new Date();
   const formattedDate = today.toLocaleDateString("en-GB", {
@@ -363,7 +354,7 @@ function displayCurrentDate() {
   DOM.currentDate.innerText = formattedDate;
 }
 
-/* ---------------- THEME ---------------- */
+/* Themes */
 if (AppState.darkMode) {
   document.body.classList.add("dark-mode");
   DOM.themeToggle.textContent = "☀️ Light Mode";
@@ -379,6 +370,6 @@ DOM.themeToggle.addEventListener("click", () => {
   : "🌙 Dark Mode";
 });
 
-/* ---------------- INITIALIZATION ---------------- */
+/* Initialization */
 displayCurrentDate();
 renderApp();
