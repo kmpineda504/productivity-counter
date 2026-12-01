@@ -1,4 +1,4 @@
-/* config */
+/* Config */
 const DAILY_TARGET = 435;
 
 /* DOM */
@@ -29,14 +29,14 @@ const DOM = {
   lastSaved: document.getElementById("lastSaved")
 };
 
-/* app state */
+/* App state */
 const AppState = {
   currentDepartment: loadDepartment(),
   darkMode: localStorage.getItem("darkMode") === "true",
   departments: departments
 };
 
-/* storage */
+/* Storage */
 function loadDepartment() {
   return localStorage.getItem("department") || "cargo";
 }
@@ -148,16 +148,26 @@ function renderTemplates() {
       const card = document.createElement("div");
       card.className = "template-card";
 
-      card.innerHTML = `
-        <div class="template-content">
-          <div class="template-title">${template.title}</div>
-          <p>${template.text}</p>
-        </div>
-        <button class="copy-btn" data-text="${template.text}">
-          <i class="fa-regular fa-copy"></i>
-        </button>
-      `;
+      const content = document.createElement("div");
+      content.className = "template-content";
 
+      const templateTitle = document.createElement("div");
+      templateTitle.className = "template-title";
+      templateTitle.textContent = template.title;
+
+      const templateText = document.createElement("p");
+      templateText.textContent = template.text;
+
+      content.appendChild(templateTitle);
+      content.appendChild(templateText);
+
+      const copyBtn = document.createElement("button");
+      copyBtn.className = "copy-btn";
+      copyBtn.dataset.text = template.text;
+      copyBtn.innerHTML = '<i class="fa-regular fa-copy"></i>';
+
+      card.appendChild(content);
+      card.appendChild(copyBtn);
       container.appendChild(card);
     });
   });
@@ -165,12 +175,17 @@ function renderTemplates() {
 
 function updateDepartmentTitle() {
   const names = {
-    cargo: "📦 Cargo Unit",
-    reservations: "✈️ Reservations Unit",
-    customer_care: "🧳 Customer Care Unit"
+    cargo: '<i class="fa-solid fa-box"></i> Cargo Unit',
+    reservations: '<i class="fa-solid fa-plane"></i> Reservations Unit',
+    customer_care: '<i class="fa-solid fa-suitcase"></i> Customer Care Unit'
   };
 
-  DOM.currentDepartment.innerText = names[AppState.currentDepartment];
+  DOM.currentDepartment.innerHTML = names[AppState.currentDepartment];
+}
+
+function renderCountersOnly() {
+  renderCards();
+  updateProductivityProgress();
 }
 
 function renderApp() {
@@ -183,18 +198,20 @@ function renderApp() {
 /* Counters */
 function increment(type) {
   const counter = AppState.departments[AppState.currentDepartment].find((c) => c.id === type);
-  counter.value++;
+  if (!counter) return;
 
+  counter.value++;
   saveCounters();
-  renderApp();
+  renderCountersOnly();
 }
 
 function decrement(type) {
   const counter = AppState.departments[AppState.currentDepartment].find((c) => c.id === type);
-  counter.value = Math.max(0, counter.value - 1);
+  if (!counter) return;
 
+  counter.value = Math.max(0, counter.value - 1);
   saveCounters();
-  renderApp();
+  renderCountersOnly();
 }
 
 function resetCounters() {
@@ -207,7 +224,7 @@ function resetCounters() {
   });
 
   saveCounters();
-  renderApp();
+  renderCountersOnly();
 }
 
 /* Departments */
@@ -219,7 +236,7 @@ function switchDepartment(dep) {
   toggleMenu();
 }
 
-/* menu */
+/* Menu */
 function toggleMenu() {
   DOM.sidebar.classList.toggle("active");
   DOM.menuButton.classList.toggle("hidden");
@@ -270,7 +287,7 @@ document.addEventListener("keydown", (event) => {
   }
 });
 
-/* imports/exports */
+/* Imports/exports */
 function exportData() {
   const data = {
     department: AppState.currentDepartment,
@@ -278,7 +295,7 @@ function exportData() {
   };
 
   navigator.clipboard.writeText(JSON.stringify(data));
-  alert("Data copied to clipboard ✅");
+  showToast("Data copied to clipboard", "fa-solid fa-check");
 }
 
 function importData() {
@@ -291,30 +308,39 @@ function importData() {
 
   try {
     const parsed = JSON.parse(input);
+    if (!parsed.department || !parsed.counters) {
+      throw new Error("Missing backup fields");
+    }
+
     AppState.currentDepartment = parsed.department;
     Object.assign(AppState.departments, parsed.counters);
 
     saveCounters();
     renderApp();
-    alert("Data restored ✅");
+    showToast("Data restored", "fa-solid fa-check");
   } catch (error) {
-    alert("Invalid data ❌");
+    showToast("Invalid data", "fa-solid fa-circle-exclamation", true);
   }
+}
+
+/* Toast */
+function showToast(text, iconClass = "fa-solid fa-check", isError = false) {
+  const message = document.createElement("div");
+  message.className = "toast-message";
+  if (isError) message.classList.add("toast-error");
+
+  message.innerHTML = `<i class="${iconClass}"></i> ${text}`;
+  document.body.appendChild(message);
+
+  setTimeout(() => {
+    message.remove();
+  }, 2000);
 }
 
 /* Templates */
 function copyTemplate(text) {
   navigator.clipboard.writeText(text);
-
-  const message = document.createElement("div");
-  message.className = "toast-message";
-  message.innerText = "Copied ✓";
-
-  document.body.appendChild(message);
-
-  setTimeout(() => {
-    message.remove();
-  }, 1500);
+  showToast("Copied", "fa-solid fa-check");
 }
 
 
@@ -353,23 +379,22 @@ function displayCurrentDate() {
 
   DOM.currentDate.innerText = formattedDate;
 }
+/* Theme */
 
-/* Themes */
 if (AppState.darkMode) {
   document.body.classList.add("dark-mode");
-  DOM.themeToggle.textContent = "☀️ Light Mode";
+  DOM.themeToggle.innerHTML = '<i class="fa-solid fa-sun"></i> Light Mode';
 }
 
 DOM.themeToggle.addEventListener("click", () => {
   AppState.darkMode = !AppState.darkMode;
-
   document.body.classList.toggle("dark-mode");
   localStorage.setItem("darkMode", AppState.darkMode);
-  DOM.themeToggle.textContent = AppState.darkMode
-  ? "☀️ Light Mode"
-  : "🌙 Dark Mode";
+  DOM.themeToggle.innerHTML = AppState.darkMode
+    ? '<i class="fa-solid fa-sun"></i> Light Mode'
+    : '<i class="fa-solid fa-moon"></i> Dark Mode';
 });
 
-/* Initialization */
+/* Initialization  */
 displayCurrentDate();
 renderApp();
