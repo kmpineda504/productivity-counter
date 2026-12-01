@@ -446,6 +446,72 @@ body.templates-open .templates-close-tab {
   background: #d83b01;
 }
 
+/* Reset Modal */
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.45);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 10000;
+}
+
+.modal-overlay.hidden {
+  display: none;
+}
+
+.modal-box {
+  background: #ffffff;
+  border: 1px solid #d3d3d3;
+  border-radius: 12px;
+  padding: 20px 24px;
+  width: 340px;
+  max-width: 90%;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.18);
+  text-align: center;
+}
+
+.modal-box h3 {
+  margin: 0 0 8px 0;
+  font-size: 18px;
+  color: #d83b01;
+}
+
+.modal-box p {
+  margin: 0 0 20px 0;
+  font-size: 14px;
+  color: #555;
+  line-height: 1.4;
+}
+
+.modal-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.modal-actions button {
+  width: 100%;
+  padding: 12px;
+  font-weight: 600;
+}
+
+.modal-btn-warn {
+  background: #f7630c;
+}
+
+.modal-btn-warn:hover {
+  background: #d35400;
+}
+
+.modal-btn-danger {
+  background: #d83b01;
+}
+
+.modal-btn-danger:hover {
+  background: #a62d00;
+}
 
 
 /* Dark Mode */
@@ -582,4 +648,14 @@ body.templates-open .templates-close-tab {
 .dark-mode .templates-close-tab:hover {
   background: #404eed;
   border-color: #404eed;
+}
+
+.dark-mode .modal-box {
+  background: #2a2a2a;
+  border-color: #404040;
+  color: #e4e4e4;
+}
+
+.dark-mode .modal-box p {
+  color: #b0b0b0;
 }

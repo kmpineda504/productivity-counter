@@ -215,17 +215,65 @@ function decrement(type) {
 }
 
 function resetCounters() {
-  if (!confirm("Reset all counters for this department?")) {
-    return;
-  }
+  if (document.getElementById("resetModal")) return;
 
-  AppState.departments[AppState.currentDepartment].forEach((c) => {
-    c.value = 0;
+  const modal = document.createElement("div");
+  modal.id = "resetModal";
+  modal.className = "modal-overlay";
+
+  modal.innerHTML = `
+    <div class="modal-box">
+      <h3><i class="fa-solid fa-triangle-exclamation"></i> Reset Counters</h3>
+      <p>This action cannot be undone. What would you like to reset?</p>
+      <div class="modal-actions">
+        <button data-reset="current" class="modal-btn-warn">
+          Current Department
+        </button>
+        <button data-reset="all" class="modal-btn-danger">
+          All Departments
+        </button>
+        <button data-reset="cancel" class="decrement-btn">
+          Cancel
+        </button>
+      </div>
+    </div>
+  `;
+
+  modal.addEventListener("click", (event) => {
+    if (event.target === modal) {
+      modal.remove();
+      return;
+    }
+
+    const button = event.target.closest("button");
+    if (!button) return;
+
+    const action = button.dataset.reset;
+
+    if (action === "current") {
+      AppState.departments[AppState.currentDepartment].forEach((counter) => {
+        counter.value = 0;
+      });
+      saveCounters();
+      renderCountersOnly();
+      showToast("Current department reset", "fa-solid fa-rotate-left");
+    } else if (action === "all") {
+      Object.values(AppState.departments).forEach((department) => {
+        department.forEach((counter) => {
+          counter.value = 0;
+        });
+      });
+      saveCounters();
+      renderCountersOnly();
+      showToast("All departments reset", "fa-solid fa-rotate-left");
+    }
+
+    modal.remove();
   });
 
-  saveCounters();
-  renderCountersOnly();
+  document.body.appendChild(modal);
 }
+
 
 /* Departments */
 function switchDepartment(dep) {
