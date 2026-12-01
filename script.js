@@ -397,8 +397,6 @@ document.addEventListener("DOMContentLoaded", () => {
     DOM.templatesToggle.addEventListener("click", () => {
       document.body.classList.add("templates-open");
       DOM.templatesPanel.classList.add("active");
-      DOM.templatesToggle.style.opacity = "0";
-      DOM.templatesToggle.style.pointerEvents = "none";
     });
   }
 
@@ -406,14 +404,10 @@ document.addEventListener("DOMContentLoaded", () => {
     DOM.closeTemplates.addEventListener("click", () => {
       document.body.classList.remove("templates-open");
       DOM.templatesPanel.classList.remove("active");
-
-      setTimeout(() => {
-        DOM.templatesToggle.style.opacity = "1";
-        DOM.templatesToggle.style.pointerEvents = "auto";
-      }, 200);
     });
   }
 });
+
 
 /* Date */
 function displayCurrentDate() {

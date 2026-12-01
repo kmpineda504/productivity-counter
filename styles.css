@@ -306,14 +306,15 @@ button:hover {
   margin: 0 5px;
 }
 
+
+
 /* Templates Panel */
 .templates-btn {
   position: fixed;
   font-size: 17px;
   top: 15px;
   right: 15px;
-  z-index: 999;
-  transition: opacity 0.25s ease, transform 0.25s ease;
+  z-index: 990;
 }
 
 .templates-panel {
@@ -593,6 +594,10 @@ body.templates-open .templates-close-tab {
   border-right: 1px solid #404040;
 }
 
+.dark-mode .sidebar h2{
+  color: #fff;
+}
+
 .dark-mode .sidebar-tools::before {
   content: "";
   display: block;
@@ -664,11 +669,35 @@ body.templates-open .templates-close-tab {
 /* Responsive (Mobile & Tablet) */
 @media (max-width: 768px) {
   body {
-    padding: 16px;
+    padding: 64px 16px 20px 16px;
   }
 
   .main-content {
-    padding-top: 48px;
+    padding-top: 0;
+  }
+
+  .main-content::before {
+    padding-bottom: 10px;
+    content: "";
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 54px;
+    background: rgba(255, 255, 255, 0.92);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid #e5e5e5;
+    z-index: 997;
+  }
+
+  .dark-mode .main-content::before {
+    background: rgba(30, 30, 30, 0.92);
+    border-bottom: 1px solid #333;
+  }
+
+  .menu-button {
+    top: 9px;
+    left: 12px;
   }
 
   .main-content h1 {
@@ -705,12 +734,8 @@ body.templates-open .templates-close-tab {
     text-align: center;
     font-size: 30px;
     margin: 0 0 12px 0;
-    color: #555;
+    color: #333;
   }
-
-
-  
-
 
   /* Move Templates button to bottom of main content */
   .templates-btn {
@@ -746,6 +771,10 @@ body.templates-open .templates-close-tab {
   .templates-panel.active {
     right: 0;
     bottom: 0;
+  }
+
+  .dark-mode .sidebar h2{
+    color: #fff;
   }
 
   .dark-mode .templates-panel {
