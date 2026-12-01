@@ -71,6 +71,10 @@ body {
   font-weight: bold;
 }
 
+#currentDepartment i {
+  margin-right: 6px;
+}
+
 #currentDate {
   margin-top: -10px;
   margin-bottom: 4px;
@@ -168,7 +172,7 @@ body {
 /* Buttons */
 button {
   padding: 8px 12px;
-  border: none;
+  border: 1px solid transparent;
   border-radius: 8px;
   background: #0078d4;
   color: #ffffff;
@@ -238,7 +242,7 @@ button:hover {
   font-size: 22px;
   background: none;
   color: #333;
-  border: none;
+  border: 1px solid transparent;;
 }
 
 .menu-button:hover {
@@ -332,7 +336,7 @@ button:hover {
 }
 
 .templates-panel h3 {
-  border-left: 4px solid #0078d4;
+  border-left: 4px solid #5865f2;
   padding: 12px;
   color: #374151;
   font-size: 16px;
@@ -345,8 +349,34 @@ body.templates-open .main-content {
   margin-right: 40%;
 }
 
-.templates-close {
-  margin-bottom: 20px;
+/* Docked Close Tab */
+.templates-close-tab {
+  position: fixed;
+  top: 20px;
+  right: -45px;
+  width: 38px;
+  height: 44px;
+  padding: 0;
+  background: #0078d4;
+  color: #ffffff;
+  border: 1px solid transparent;
+  border-right: none;
+  border-radius: 10px 0 0 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 16px;
+  box-shadow: -2px 2px 8px rgba(0, 0, 0, 0.12);
+  transition: right 0.3s ease, background-color 0.25s ease, border-color 0.25s ease;
+  z-index: 999;
+}
+
+.templates-close-tab:hover {
+  background: #005a9e;
+}
+
+body.templates-open .templates-close-tab {
+  right: min(40%, 500px);
 }
 
 .template-card {
@@ -406,6 +436,14 @@ body.templates-open .main-content {
   font-weight: 500;
   box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
   z-index: 9999;
+}
+
+.toast-message i {
+  margin-right: 6px;
+}
+
+.toast-message.toast-error {
+  background: #d83b01;
 }
 
 
@@ -481,11 +519,19 @@ body.templates-open .main-content {
 
 .dark-mode button:hover {
   background: #4a4a4a;
+  border-color: #5865f2;
 }
 
 .dark-mode .sidebar {
   background: #252526;
   border-right: 1px solid #404040;
+}
+
+.dark-mode .sidebar-tools::before {
+  content: "";
+  display: block;
+  margin-bottom: 24px;
+  border-top: 1px solid #404040;
 }
 
 .dark-mode .templates-panel {
@@ -513,4 +559,27 @@ body.templates-open .main-content {
 
 .dark-mode .template-content {
   color: #c8c8c8;
+}
+
+.dark-mode .menu-button {
+  border-color: transparent;
+  border-color: #555;
+  color: #e4e4e4;
+}
+
+.dark-mode .menu-button:hover {
+  border-color: transparent;
+  color: #5865f2;
+  border-color: #5865f2;
+}
+
+.dark-mode .templates-close-tab {
+  background: #5865f2;
+  color: #ffffff;
+  border-color: transparent;
+}
+
+.dark-mode .templates-close-tab:hover {
+  background: #404eed;
+  border-color: #404eed;
 }
