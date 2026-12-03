@@ -665,6 +665,171 @@ body.templates-open .templates-close-tab {
   color: #b0b0b0;
 }
 
+/* Templates Toolbar */
+.templates-toolbar {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-bottom: 16px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid #ddd;
+}
+
+.templates-toolbar-actions {
+  display: flex;
+  gap: 6px;
+}
+
+.templates-toolbar-actions button {
+  flex: 1;
+  padding: 8px 6px;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.sync-btn {
+  background: #495057;
+}
+
+.sync-btn:hover {
+  background: #343a40;
+}
+
+.sync-status {
+  font-size: 12px;
+  color: #666;
+}
+
+.sync-status.active {
+  color: #107c10;
+  font-weight: 600;
+}
+
+.dark-mode .templates-toolbar {
+  border-bottom-color: #404040;
+}
+
+.dark-mode .sync-status {
+  color: #aaa;
+}
+
+.dark-mode .sync-status.active {
+  color: #4cc34c;
+}
+
+/* Template Card Action Buttons */
+.template-card {
+  gap: 10px;
+  align-items: center;
+}
+
+.template-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.template-action-btn {
+  width: 34px;
+  height: 34px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 0;
+  font-size: 13px;
+}
+
+.edit-template-btn {
+  background: #e9ecef;
+  color: #333;
+}
+
+.edit-template-btn:hover {
+  background: #dee2e6;
+}
+
+.delete-template-btn {
+  background: #fde8e1;
+  color: #d83b01;
+}
+
+.delete-template-btn:hover {
+  background: #f9cfc1;
+}
+
+.dark-mode .edit-template-btn {
+  background: #3a3a3a;
+  color: #e4e4e4;
+}
+
+.dark-mode .delete-template-btn {
+  background: #3d221c;
+  color: #ff7b54;
+}
+
+/* Template Editor Modal */
+.template-modal-box {
+  width: 440px;
+  max-width: 92%;
+  text-align: left;
+}
+
+.template-modal-box h3 {
+  color: #0078d4;
+  margin-bottom: 14px;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-bottom: 14px;
+}
+
+.form-group label {
+  font-size: 13px;
+  font-weight: 600;
+  color: #444;
+}
+
+.form-group input,
+.form-group select,
+.form-group textarea {
+  width: 100%;
+  padding: 10px;
+  border: 1px solid #ced4da;
+  border-radius: 8px;
+  font-family: inherit;
+  font-size: 14px;
+}
+
+.form-group textarea {
+  min-height: 130px;
+  resize: vertical;
+}
+
+.template-modal-actions {
+  display: flex;
+  gap: 10px;
+  margin-top: 6px;
+}
+
+.template-modal-actions button {
+  flex: 1;
+  padding: 12px;
+  font-weight: 600;
+}
+
+.dark-mode .template-modal-box h3 {
+  color: #5865f2;
+}
+
+.dark-mode .form-group label {
+  color: #d4d4d4;
+}
+
+
+
 
 /* Responsive (Mobile & Tablet) */
 @media (max-width: 768px) {
