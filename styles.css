@@ -717,12 +717,6 @@ body.templates-open .templates-close-tab {
   color: #4cc34c;
 }
 
-/* Template Card Action Buttons */
-.template-card {
-  gap: 10px;
-  align-items: center;
-}
-
 .template-actions {
   display: flex;
   flex-direction: column;

@@ -332,8 +332,20 @@ function updateDepartmentTitle() {
     customer_care: '<i class="fa-solid fa-suitcase"></i> Customer Care Unit'
   };
 
+  const shortNames = {
+    cargo: "Cargo",
+    reservations: "Reservations",
+    customer_care: "Customer Care"
+  };
+
   DOM.currentDepartment.innerHTML = names[AppState.currentDepartment];
+
+  const templatesHeading = DOM.templatesPanel?.querySelector("h2");
+  if (templatesHeading) {
+    templatesHeading.textContent = `${shortNames[AppState.currentDepartment]} – Templates`;
+  }
 }
+
 
 function renderCountersOnly() {
   renderCards();
@@ -615,8 +627,6 @@ DOM.templatesContainer.addEventListener("click", (event) => {
     copyTemplate(text);
   } else if (action === "edit") {
     openTemplateModal(category, Number(index));
-
-    showToast("Edit modal coming in Step 4!", "fa-solid fa-circle-info");
   } else if (action === "delete") {
     deleteTemplate(category, Number(index));
   }
